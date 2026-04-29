@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|\.env|.*\.log|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "no-referrer"
+</IfModule>
